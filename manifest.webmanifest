@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PĀTE · Bakery",
+  "short_name": "PĀTE",
+  "description": "Личный помощник бариста: смены, график, зарплата и чаевые.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a0710",
+  "theme_color": "#3a0a14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
