@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a0a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PĀTE">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>PĀTE · Бариста</title>
+<style>
+:root{--a:#e8b86a;--ink:#fbf3e8;--mut:rgba(251,243,232,.62);--glass:rgba(255,248,240,.12);--line:rgba(255,255,255,.16);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2a0710;color:var(--ink);font:16px -apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.screen{position:fixed;inset:0;z-index:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));display:none;-webkit-overflow-scrolling:touch}
+.screen.on{display:block;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:560px;margin:auto}
+h1{font:700 34px/1.1 var(--serif);margin:14px 4px 4px;letter-spacing:-.01em}
+.sub{margin:0 4px 16px;color:var(--mut);font-size:15px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:12px;backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
+.lab{font-size:13px;color:var(--mut);font-weight:600}
+.big{font:600 44px/1 var(--serif);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.num{font:600 24px var(--serif);margin-top:4px;font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;min-height:54px;border-radius:18px;background:var(--a);color:#2a1308;font-weight:700;font-size:17px;margin-top:12px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line)}.btn.stop{background:#ff6b5e;color:#fff}
+.top{display:flex;align-items:center;gap:12px}.ava{width:52px;height:52px;border-radius:50%;background:var(--glass) center/cover;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;flex:none}
+.ring{position:relative;width:96px;height:96px;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 20px var(--serif)}
+.tabs{position:fixed;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;max-width:560px;margin:auto;display:flex;padding:6px;border-radius:28px;background:rgba(30,12,16,.55);border:1px solid var(--line);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:22px;font-size:11px;font-weight:600;color:var(--mut);transition:.25s}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--ink);background:rgba(255,255,255,.14)}.tab.on svg{stroke:var(--a)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal i{font-style:normal;font-size:11px;color:var(--mut)}
+.d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}.d.o{opacity:.25}.d.s{background:var(--a);color:#2a1308;font-weight:700}.d.t{box-shadow:0 0 0 2px var(--ink) inset}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.head b{font:600 20px var(--serif);text-transform:capitalize}.arr{width:40px;height:40px;border-radius:50%;background:var(--glass);font-size:20px}
+.sheetbg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.3s}.sheetbg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:600px;margin:auto;border-radius:30px 30px 0 0;background:rgba(40,16,22,.82);border:1px solid var(--line);backdrop-filter:blur(34px);-webkit-backdrop-filter:blur(34px);padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1.05);max-height:88vh;overflow:auto}.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 14px}
+.sheet h2{font:700 24px var(--serif);margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10px 0 6px}
+input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.1);padding:0 14px;font-size:16px;outline:none}input:focus{border-color:var(--a)}
+.list{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--line);margin-bottom:12px}.li{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;text-align:left;border-bottom:.5px solid var(--line)}.li:last-child{border:0}.li span{flex:1}.li em{font-style:normal;color:var(--mut)}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:14px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:11px;color:var(--mut)}.bar u{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(var(--a),rgba(232,184,106,.35));min-height:4px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.bar.cur u{box-shadow:0 0 18px var(--a)}
+ .hero{position:relative;overflow:hidden;min-height:310px;border-radius:28px;margin:18px 0 12px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(0,0,0,.25),rgba(255,255,255,.14));box-shadow:0 18px 40px -16px rgba(0,0,0,.6);isolation:isolate}
+.hbg{position:absolute;inset:-20px;z-index:-2;background-size:cover;background-position:center;filter:blur(28px) saturate(1.2);opacity:.35}
+.hero::before{content:"";position:absolute;z-index:-1;right:-15%;top:-30%;width:80%;height:130%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 65%)}
+.cut{position:absolute;right:0;bottom:0;height:94%;max-width:56%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));animation:pop .7s cubic-bezier(.2,.9,.3,1.1) both}
+.cut.raw{object-fit:cover;height:100%;width:50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.hint{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:38%;text-align:center;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.hl{position:relative;z-index:2;width:58%;padding:18px 0 18px 18px;display:flex;flex-direction:column;min-height:310px}
+.logo{line-height:1}.logo b{display:block;font:400 30px var(--serif);letter-spacing:.17em}.logo small{display:block;margin-top:6px;font-size:10px;letter-spacing:.4em;text-align:center;color:var(--a)}
+.clk{font:600 34px var(--serif);font-variant-numeric:tabular-nums;margin:14px 0 auto;letter-spacing:-.01em}.clk.idle{opacity:.45}
+.hl .btn{min-height:48px;font-size:15px;margin-top:8px;border-radius:16px}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#7a1a2c,#2a0710);transition:opacity .7s,visibility .7s}#splash.off{opacity:0;visibility:hidden}
+#splash .lg{text-align:center}.lg h1{font:400 54px var(--serif);letter-spacing:.2em;margin:0 0 0 .2em;color:#f6e7d0;animation:rise 1s .5s both}.lg p{margin:6px 0 0;letter-spacing:.5em;font-size:12px;color:var(--a);animation:rise 1s .8s both}
+.cup{width:90px;margin:0 auto 6px;display:block}.steam path{stroke:#f6e7d0;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:.8;animation:st 2.2s infinite ease-in-out}.steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
+@keyframes st{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="splash"><div class="lg"><svg class="cup" viewBox="0 0 90 80"><g class="steam"><path d="M30 34c-8-8 8-12 0-22"/><path d="M45 34c-8-8 8-12 0-26"/><path d="M60 34c-8-8 8-12 0-22"/></g><path d="M16 42h58v8c0 14-10 24-29 24S16 64 16 50z" fill="#f6e7d0"/><path d="M74 46c12 0 12 16-4 16" stroke="#f6e7d0" stroke-width="5" fill="none"/></svg><h1>PĀTE</h1><p>BAKERY</p></div></div>
+
+<main id="today" class="screen on"><div class="wrap"></div></main>
+<main id="plan" class="screen"><div class="wrap"></div></main>
+<main id="pay" class="screen"><div class="wrap"></div></main>
+<main id="more" class="screen"><div class="wrap"></div></main>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="sheetbg" id="sbg"></div><div class="sheet" id="sheet"><div class="grab"></div><div id="sbody"></div></div>
+
+<script>
+const KEY="workAppData_v1",$=s=>document.querySelector(s);
+const defs={theme:"bordo",profile:{firstName:"",lastName:"",middleName:"",photo:"",photoCutout:""},rate:0,rateHistory:[],tips:0,tipsEntries:[],records:[],inventory:[]};
+let D;try{D={...defs,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{D={...defs}}
+D.profile={...defs.profile,...D.profile};["records","rateHistory","tipsEntries","inventory"].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{toast("Не удалось сохранить: мало места")}};
+const pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>iso(new Date());
+const mk=d=>d.slice(0,7),fmtH=h=>`${Math.floor(h)} ч ${pad(Math.round((h%1)*60))} мин`,br=v=>(Math.round(v*100)/100).toLocaleString("ru-RU")+" Br";
+const rateFor=d=>{const a=D.rateHistory.filter(x=>x&&x.date<=d).sort((p,q)=>q.date.localeCompare(p.date))[0];return a?+a.rate||0:(D.rateHistory.length?0:+D.rate||0)};
+const mon=m=>{const r=D.records.filter(x=>mk(x.date)===m),h=r.reduce((s,x)=>s+(+x.hours||0),0),p=r.reduce((s,x)=>s+(+x.hours||0)*rateFor(x.date),0),t=D.tipsEntries.filter(x=>mk(x.date)===m).reduce((s,x)=>s+(+x.amount||0),0);return{h,p,t,total:p+t,days:new Set(r.map(x=>x.date)).size}};
+const shiftM=(m,n)=>{const[y,mo]=m.split("-").map(Number),d=new Date(y,mo-1+n,1);return mk(iso(d))};
+const mName=m=>{const[y,mo]=m.split("-").map(Number);return new Date(y,mo-1,1).toLocaleDateString("ru-RU",{month:"long",year:"numeric"})};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=document.createElement("div");e.textContent=t;e.style.cssText="position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:100;background:rgba(0,0,0,.75);padding:10px 16px;border-radius:99px;font-size:14px";document.body.append(e);setTimeout(()=>e.remove(),2200)}
+
+/* ---- Темы: живые обои ---- */
+const T={bordo:{n:"Бордо",c:["#3a0a14","#8a1f33"],a:"#e8b86a",k:"bokeh"},terra:{n:"Терракота",c:["#4a2320","#b06a5a"],a:"#f0c98a",k:"streak"},mocha:{n:"Мокка",c:["#1e140d","#7a5640"],a:"#f0d9b5",k:"wave"},sage:{n:"Шалфей",c:["#0f2a24","#56765f"],a:"#ecdca6",k:"blob"},noir:{n:"Ночной бар",c:["#0a0c14","#30365a"],a:"#ffcf7a",k:"bokeh"}};
+const cv=$("#bg"),cx=cv.getContext("2d");let W,H,P=[],raf,tk=0;
+function size(){const r=devicePixelRatio>1?1.5:1;W=cv.width=innerWidth/ (1/r)*1;H=cv.height=innerHeight*r;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r}
+function theme(n){const t=T[n]||T.bordo;D.theme=T[n]?n:"bordo";document.documentElement.style.setProperty("--a",t.a);document.querySelector('meta[name=theme-color]').content=t.c[0];size();P=Array.from({length:t.k=="wave"?4:16},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:(t.k=="bokeh"?20+Math.random()*60:t.k=="blob"?120+Math.random()*160:50+Math.random()*80)*(W/420),vx:(Math.random()-.5)*.25,vy:-.1-Math.random()*.3,p:Math.random()*6,o:.06+Math.random()*.14}));cancelAnimationFrame(raf);const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;const draw=()=>{tk+=.006;const g=cx.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,t.c[0]);g.addColorStop(1,t.c[1]);cx.globalCompositeOperation="source-over";cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+ if(t.k=="wave"){for(let i=0;i<4;i++){cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=20)cx.lineTo(x,H*(.45+i*.13)+Math.sin(x/(110+i*40)+tk*(1+i*.4)+i)*26);cx.lineTo(W,H);cx.fillStyle=`rgba(240,217,181,${.05+i*.012})`;cx.fill()}}
+ else P.forEach(b=>{b.x+=b.vx;b.y+=t.k=="streak"?b.vy*.3:b.vy;if(b.y<-b.r)b.y=H+b.r;if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;const s=1+Math.sin(tk*2+b.p)*.12,rg=cx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*s);rg.addColorStop(0,`rgba(255,226,170,${b.o*2})`);rg.addColorStop(1,"rgba(255,226,170,0)");cx.fillStyle=rg;if(t.k=="streak"){cx.save();cx.translate(b.x,b.y);cx.rotate(.5);cx.scale(.25,3);cx.beginPath();cx.arc(0,0,b.r*s*.6,0,7);cx.fill();cx.restore()}else{cx.beginPath();cx.arc(b.x,b.y,b.r*s,0,7);cx.fill()}});
+ if(!reduce&&!document.hidden)raf=requestAnimationFrame(draw)};draw();if(!reduce)document.onvisibilitychange=()=>{if(!document.hidden)draw()};save();[...document.querySelectorAll(".sw")].forEach(s=>s.style.outline=s.dataset.t==D.theme?"3px solid var(--a)":"")}
+addEventListener("resize",()=>theme(D.theme));
+
+/* ---- Шторки ---- */
+function sheet(html){$("#sbody").innerHTML=html;$("#sbg").classList.add("on");$("#sheet").classList.add("on")}
+function closeSheet(){$("#sbg").classList.remove("on");$("#sheet").classList.remove("on")}
+$("#sbg").onclick=closeSheet;let y0=null;const sh=$("#sheet");sh.addEventListener("touchstart",e=>{if(sh.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});sh.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null});
+
+/* ---- Навигация ---- */
+const ICON={today:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M4 10h16"/>',pay:'<path d="M4 18V9M10 18V5M16 18v-7M21 18H3"/>',more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'};
+const NAMES={today:"Сегодня",plan:"График",pay:"Зарплата",more:"Ещё"};let cur="today",calM=mk(today()),payM=mk(today());
+$("#tabs").innerHTML=Object.keys(NAMES).map(k=>`<button class="tab" data-k="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${NAMES[k]}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.k)};
+function go(k){cur=k;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==k));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k==k));render()}
+const full=()=>[D.profile.firstName,D.profile.lastName].filter(Boolean).join(" ");
+const hello=()=>{const h=new Date().getHours();return h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер"};
+const avaStyle=()=>{const p=D.profile.photoCutout||D.profile.photo;return p?`style="background-image:url(${p})"`:""};
+
+function render(){({today:rToday,plan:rPlan,pay:rPay,more:rMore})[cur]()}
+let tmr;
+function rToday(){const m=mon(mk(today())),goal=160,pr=Math.min(1,m.h/goal),act=D.activeShift,c=2*Math.PI*40;
+const ph=D.profile.photoCutout||D.profile.photo,raw=!D.profile.photoCutout;
+$("#today .wrap").innerHTML=`<div class="top"><div class="ava" ${avaStyle()}>${ph?"":"☕"}</div><div><div class="sub" style="margin:0">${hello()}</div><div style="font:700 24px var(--serif)">${esc(D.profile.firstName)||"Бариста"}</div></div></div>
+<section class="hero">${ph?`<div class="hbg" style="background-image:url(${ph})"></div><img class="cut ${raw?"raw":""}" src="${ph}" alt="">`:`<div class="hint">Добавь фото в профиле: оно вырежется и появится здесь</div>`}
+<div class="hl"><div class="logo"><b>PĀTE</b><small>BAKERY</small></div><div class="clk ${act?"":"idle"}" id="clk">0:00:00</div>
+<button class="btn ${act?"stop":""}" id="shiftBtn">${act?"Завершить смену":"Начать смену"}</button><button class="btn ghost" id="manBtn">Добавить вручную</button></div></section>
+<div class="card"><div class="lab">${mName(mk(today()))}</div><div class="num">${fmtH(m.h)}</div><div class="lab">заработано ${br(m.total)}</div></div>
+<div class="row"><button class="card" id="tipBtn" style="text-align:left"><div class="lab">Чаевые за месяц</div><div class="num">${br(m.t)}</div><div class="lab" style="color:var(--a)">＋ добавить</div></button><div class="card"><div class="lab">Ставка сегодня</div><div class="num">${br(rateFor(today()))}</div><div class="lab">в час</div></div></div>`;
+$("#shiftBtn").onclick=()=>{if(D.activeShift){const s=new Date(D.activeShift),e=new Date(),hrs=Math.max(.01,Math.round((e-s)/36e5*100)/100);D.records.push({id:Date.now(),date:iso(s),hours:hrs,comment:"",startTime:`${pad(s.getHours())}:${pad(s.getMinutes())}`,endTime:`${pad(e.getHours())}:${pad(e.getMinutes())}`,calendarEntry:false});D.activeShift=null;toast("Смена сохранена: "+fmtH(hrs))}else D.activeShift=Date.now();save();rToday()};
+$("#manBtn").onclick=()=>shiftSheet(today());$("#tipBtn").onclick=tipSheet;
+clearInterval(tmr);if(act){const t=()=>{const s=Math.floor((Date.now()-D.activeShift)/1e3),e=$("#clk");if(e)e.textContent=`${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};t();tmr=setInterval(t,1e3)}}
+
+function rPlan(){const[y,mo]=calM.split("-").map(Number),first=(new Date(y,mo-1,1).getDay()+6)%7,n=new Date(y,mo,0).getDate(),has=new Set(D.records.map(r=>r.date)),mm=mon(calM);let cells="";
+for(let i=0;i<first;i++)cells+='<div></div>';for(let d=1;d<=n;d++){const k=`${calM}-${pad(d)}`;cells+=`<button class="d ${has.has(k)?"s":""} ${k==today()?"t":""}" data-d="${k}">${d}</button>`}
+$("#plan .wrap").innerHTML=`<h1>График</h1><p class="sub">Нажми на день, чтобы отметить смену</p><div class="card"><div class="head"><button class="arr" data-n="-1">‹</button><b>${mName(calM)}</b><button class="arr" data-n="1">›</button></div><div class="cal">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<i>${x}</i>`).join("")}${cells}</div></div>
+<div class="row"><div class="card"><div class="lab">Смен</div><div class="num">${mm.days}</div></div><div class="card"><div class="lab">Часов</div><div class="num">${fmtH(mm.h)}</div></div></div>`;
+$("#plan").onclick=e=>{const a=e.target.closest(".arr");if(a){calM=shiftM(calM,+a.dataset.n);rPlan()}const d=e.target.closest(".d");if(d)shiftSheet(d.dataset.d)}}
+
+function shiftSheet(date){const r=D.records.find(x=>x.date==date),del=r?`<button class="btn ghost" id="sDel" style="color:#ff8d82">Удалить смену</button>`:"";
+sheet(`<h2>${new Date(date+"T12:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</h2><div class="row"><div><label>Начало</label><input type="time" id="s1" value="${r?.startTime||"09:00"}"></div><div><label>Конец</label><input type="time" id="s2" value="${r?.endTime||"18:00"}"></div></div><label>Комментарий</label><input id="s3" value="${esc(r?.comment||"")}" placeholder="Необязательно"><button class="btn" id="sOk">Сохранить</button>${del}`);
+$("#sOk").onclick=()=>{const a=$("#s1").value,b=$("#s2").value;if(!a||!b)return toast("Укажи время");const[h1,m1]=a.split(":").map(Number),[h2,m2]=b.split(":").map(Number);let mi=h2*60+m2-(h1*60+m1);if(mi<=0)mi+=1440;const e={id:r?.id||Date.now(),date,hours:mi/60,comment:$("#s3").value,startTime:a,endTime:b,calendarEntry:true};r?D.records[D.records.indexOf(r)]=e:D.records.push(e);save();closeSheet();render()};
+if(r)$("#sDel").onclick=()=>{D.records=D.records.filter(x=>x!==r);save();closeSheet();render()}}
+
+function tipSheet(){sheet(`<h2>Чаевые</h2><label>Сумма, Br</label><input id="tp" type="number" inputmode="decimal" step="0.01" placeholder="Например, 5"><button class="btn" id="tOk">Добавить</button>`);$("#tOk").onclick=()=>{const v=parseFloat($("#tp").value.replace(",","."));if(!(v>=0))return toast("Введи сумму");D.tipsEntries.push({id:Date.now(),amount:v,date:today()});save();closeSheet();render()}}
+
+function rPay(){const m=mon(payM),pv=mon(shiftM(payM,-1)),df=pv.total?Math.round((m.total/pv.total-1)*100):null,six=Array.from({length:6},(_,i)=>shiftM(payM,i-5)).map(k=>({k,v:mon(k).total})),mx=Math.max(1,...six.map(x=>x.v));
+$("#pay .wrap").innerHTML=`<h1>Зарплата</h1><p class="sub">Расчёт по месяцам</p><div class="card"><div class="head"><button class="arr" data-n="-1">‹</button><b>${mName(payM)}</b><button class="arr" data-n="1">›</button></div>
+<div class="lab">Итого к получению</div><div class="big">${br(m.total)}</div>${df==null?"":`<div class="lab" style="margin-top:8px;color:${df>=0?"#9be39b":"#ff9b90"}">${df>=0?"▲":"▼"} ${Math.abs(df)}% к прошлому месяцу</div>`}</div>
+<div class="list"><div class="li"><span>Отработано</span><em>${fmtH(m.h)}</em></div><div class="li"><span>Смен</span><em>${m.days}</em></div><div class="li"><span>Оплата за часы</span><em>${br(m.p)}</em></div><div class="li"><span>Чаевые</span><em>${br(m.t)}</em></div></div>
+<div class="card"><div class="lab">Последние 6 месяцев</div><div class="bars">${six.map(x=>`<div class="bar ${x.k==payM?"cur":""}"><u style="height:${Math.max(3,x.v/mx*100)}%"></u>${new Date(x.k+"-15").toLocaleDateString("ru-RU",{month:"short"}).replace(".","")}</div>`).join("")}</div></div>`;
+$("#pay").onclick=e=>{const a=e.target.closest(".arr");if(a){payM=shiftM(payM,+a.dataset.n);rPay()}}}
+
+function rMore(){$("#more .wrap").innerHTML=`<h1>Ещё</h1><p class="sub">Профиль и настройки</p><div class="list"><button class="li" id="mP"><div class="ava" ${avaStyle()} style="width:44px;height:44px;${avaStyle()?"":""}"></div><span>${esc(full())||"Мой профиль"}</span><em>›</em></button><button class="li" id="mR"><span>Моя ставка</span><em>${br(rateFor(today()))}/ч ›</em></button></div>
+<div class="lab" style="margin:0 6px 8px">Живые обои</div><div class="list">${Object.entries(T).map(([k,t])=>`<button class="li" data-t="${k}"><i class="sw" data-t="${k}" style="background:linear-gradient(135deg,${t.c[0]},${t.c[1]})"></i><span>${t.n}</span></button>`).join("")}</div>
+<div class="list"><button class="li" id="mE"><span>Сохранить резервную копию</span><em>›</em></button><label class="li" style="margin:0;color:var(--ink);font-size:16px"><span>Загрузить копию</span><em>›</em><input type="file" id="mI" accept="application/json" hidden></label></div>
+<p class="sub" style="text-align:center">Учёт продукции и вырезка фото появятся на следующих этапах. Ваши записи о поставках сохранены.</p>`;
+theme(D.theme);$("#mP").onclick=profSheet;$("#mR").onclick=rateSheet;
+$("#more").onclick=e=>{const b=e.target.closest("[data-t].li");if(b){theme(b.dataset.t)}};
+$("#mE").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="pate-backup.json";a.click()};
+$("#mI").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.records))throw 0;D={...defs,...o};save();location.reload()}catch{toast("Файл не подходит")}})}}
+
+let cutJob=0,cutLib;
+async function loadCut(){if(cutLib)return cutLib;for(const u of["https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.7/+esm","https://esm.sh/@imgly/background-removal@1.5.7?bundle"]){try{const m=await import(u),f=m.default||m.removeBackground;if(typeof f=="function")return cutLib=f}catch{}}throw new Error("модуль не загрузился")}
+async function makeCut(src,say){const job=++cutJob;if(location.protocol=="file:"){say("Для вырезки открой приложение по ссылке https (на хостинге), с файла браузер её блокирует. Пока используется обычное фото.",1);return}
+say("Загружаем модель, в первый раз это занимает до минуты…");try{const rm=await loadCut(),blob=await rm(src,{publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.5.7/dist/",model:"isnet_quint8",device:"cpu",output:{format:"image/png",type:"foreground"},progress:(k,c,t)=>{if(job==cutJob&&t>0)say(`Вырезаем фото… ${Math.round(c/t*100)}%`)}});if(job!=cutJob)return;
+const im=new Image();im.src=URL.createObjectURL(blob);await im.decode();const sc=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=-1,f=-1;for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++)if(d[(yy*c.width+xx)*4+3]>18){if(xx<a)a=xx;if(xx>e)e=xx;if(yy<b)b=yy;if(yy>f)f=yy}
+if(e<a)throw new Error("объект не найден");const o=document.createElement("canvas");o.width=e-a+1;o.height=f-b+1;o.getContext("2d").drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);D.profile.photoCutout=o.toDataURL("image/png");save();say("Готово: фото вырезано");render()}catch(err){say("Не получилось вырезать: "+(err.message||err),1)}}
+function rateSheet(){sheet(`<h2>Моя ставка</h2><label>Br в час</label><input id="r1" type="number" inputmode="decimal" step="0.01" value="${rateFor(today())||""}"><label>Действует с</label><input id="r2" type="date" value="${today()}"><button class="btn" id="rOk">Сохранить</button>`);
+$("#rOk").onclick=()=>{const v=parseFloat($("#r1").value.replace(",",".")),d=$("#r2").value;if(!(v>=0)||!d)return toast("Проверь данные");if(!D.rateHistory.length&&+D.rate>0){const f=D.records.map(r=>r.date).sort()[0]||d;D.rateHistory.push({date:f<d?f:d,rate:+D.rate})}const i=D.rateHistory.findIndex(x=>x.date==d);i>=0?D.rateHistory[i].rate=v:D.rateHistory.push({date:d,rate:v});D.rate=v;save();closeSheet();render()}}
+function profSheet(){sheet(`<h2>Профиль</h2><label>Имя</label><input id="p1" value="${esc(D.profile.firstName)}"><label>Фамилия</label><input id="p2" value="${esc(D.profile.lastName)}"><label>Фото</label><input type="file" id="p4" accept="image/*" style="padding-top:12px"><div class="lab" id="pst" style="margin:10px 2px 0;min-height:18px"></div><button class="btn" id="pOk">Сохранить</button>${D.profile.photo&&!D.profile.photoCutout?`<button class="btn ghost" id="pCut">Вырезать фото заново</button>`:""}`);
+const say=(t,e)=>{const z=$("#pst");if(z){z.textContent=t;z.style.color=e?"#ff9b90":""}};if($("#pCut"))$("#pCut").onclick=()=>makeCut(D.profile.photo,say);
+let ph=null;$("#p4").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,640/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ph=c.toDataURL("image/jpeg",.85);toast("Фото готово")};im.src=URL.createObjectURL(f)};
+$("#pOk").onclick=()=>{D.profile.firstName=$("#p1").value.trim();D.profile.lastName=$("#p2").value.trim();if(ph){D.profile.photo=ph;D.profile.photoCutout="";save();closeSheet();render();makeCut(ph,t=>{if(!/\d+%/.test(t))toast(t)});return}save();closeSheet();render()}}
+
+theme(D.theme);go("today");setTimeout(()=>$("#splash").classList.add("off"),1900);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA cache registration failed", err)));
+}
+</script></body></html>
