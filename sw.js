@@ -1,21 +1,49 @@
-const CACHE = "pate-bakery-v1";
+const CACHE = "pate-bakery-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(CORE))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("pate-bakery-") && key !== CACHE)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener("fetch", event => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(req, copy));
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      // Всегда сначала запрашиваем актуальную версию с GitHub Pages.
+      const response = await fetch(request);
+      if (response && response.ok) {
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      // При отсутствии сети используем ранее сохранённую версию.
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") {
+        return (await cache.match("./index.html")) || Response.error();
+      }
+      return Response.error();
     }
-    return response;
-  }).catch(() => caches.match("./index.html"))));
+  })());
 });
